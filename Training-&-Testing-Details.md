@@ -50,3 +50,31 @@ CUDA_VISIBLE_DEVICES=0 python -B run.py \
     <!--
     </details>
     -->
+
+### Testing
+
+```shell
+CUDA_VISIBLE_DEVICES=0 python run.py --mode [mode] --data [DATASET]
+# e.g., CUDA_VISIBLE_DEVICES=0 python run.py --mode PVDNet_DVD --data DVD
+```
+
+> **Note:**
+>
+> * Specify only `[mode]` of the trained model. `[config]` doesn't have to be specified, as it will be automatically loaded.
+> * Testing results will be saved in `[LOG_ROOT]/PVDNet_TOG2021/[mode]/result/quanti_quali/[mode]_[epoch]/[data]/`.
+
+* Options
+    <!--<details>
+        <summary><i>Click here</i></summary>
+    -->
+    * `--mode`: The name of a model to test.
+    * `--data`: The name of a dataset to evaluate: `DVD` | `nah` | `random`. Default: `DVD` 
+        *  The data structure can be modified in the function [`set_eval_path(..)`](https://github.com/codeslake/PVDNet/blob/main/configs/config.py#L120-133) in `./configs/config.py`.
+        * `random` is for testing models with any video frames, which should be placed as `[DATASET_ROOT]/random/[video_name]/*.[jpg|png]`.
+    * `-ckpt_name`: Load the checkpoint with the name of the checkpoint under `[LOG_ROOT]/PVDNet_TOG2021/[mode]/checkpoint/train/epoch/ckpt/` (e.g., `python run.py --mode PVDNet_DVD --data DVD --ckpt_name PVDNet_DVD_00100.pytorch`).
+    * `-ckpt_abs_name`. Loads the checkpoint of the absolute path (e.g., `python run.py --mode PVDNet_DVD --data DVD --ckpt_abs_name ./ckpt/PVDNet_DVD.pytorch`).
+    * `-ckpt_epoch`: Loads the checkpoint of the specified epoch (e.g., `python run.py --mode PVDNet_DVD --data DVD --ckpt_epoch 100`). 
+    * `-ckpt_sc`: Loads the checkpoint with the best validation score (e.g., `python run.py --mode PVDNet_DVD --data DVD --ckpt_sc`).
+    <!--
+    </details>
+    -->
