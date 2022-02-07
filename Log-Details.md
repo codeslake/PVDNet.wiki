@@ -15,7 +15,7 @@
             └── ...
     ```
 
-* In `./config/config.py`, you may configure following items:
+* In `./config/config.py`, you may configure the following items:
     * [`config.log_offset`:](https://github.com/codeslake/PVDNet/blob/main/configs/config.py#L56) configures `[LOG_ROOT]`. Default: `./logs`
     * [`config.write_ckpt_every_epoch`:](https://github.com/codeslake/PVDNet/blob/main/configs/config.py#L50) configures an epoch period for saving checkpoints, resume states and scalar logs. Default: 4
     * [`config.write_log_every_itr`:](https://github.com/codeslake/PVDNet/blob/main/configs/config.py#L52) configures an iteration period for saving sample images. Default: `{'train':16, 'valid':16}`
